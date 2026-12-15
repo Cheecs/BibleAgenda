@@ -1,0 +1,162 @@
+/* =========================================
+   BIBLE AGENDA
+   GLOBAL VARIABLES
+========================================= */
+
+
+/* -----------------------------------------
+   LIGHT MODE
+----------------------------------------- */
+
+:root {
+
+    color-scheme: light;
+
+    /* Background */
+    --bg-primary: #F6F3EC;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #F0EDE5;
+
+    /* Cards */
+    --card-bg: #FFFFFF;
+    --card-hover: #FAF9F5;
+
+    /* Text */
+    --text-primary: #252A29;
+    --text-secondary: #6D746F;
+    --text-muted: #9A9F99;
+
+    /* Accent */
+    --accent: #829A85;
+    --accent-hover: #708A74;
+    --accent-light: #E8EEE7;
+    --accent-text: #526B56;
+
+    /* Borders */
+    --border: #E8E5DC;
+    --border-strong: #D8D5CC;
+
+    /* Status */
+    --success: #66876C;
+    --success-bg: #E9F0E8;
+
+    --warning: #B18A50;
+    --warning-bg: #F5EFE2;
+
+    --danger: #B66C63;
+    --danger-bg: #F7EAE7;
+
+    /* Badges */
+    --badge-verse-bg: #E8EEE7;
+    --badge-verse-text: #526B56;
+
+    --badge-study-bg: #EAEAF2;
+    --badge-study-text: #696A91;
+
+    /* Shadows */
+    --shadow-sm:
+        0 2px 8px rgba(37, 42, 41, 0.04);
+
+    --shadow-md:
+        0 8px 24px rgba(37, 42, 41, 0.06);
+
+    --shadow-lg:
+        0 16px 40px rgba(37, 42, 41, 0.08);
+
+    /* Typography */
+    --font-body: 'DM Sans', sans-serif;
+    --font-heading: 'Manrope', sans-serif;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-full: 999px;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+
+    /* Layout */
+    --sidebar-width: 260px;
+    --content-max-width: 1100px;
+    --header-height: 76px;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+
+    /* Safe Areas */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+
+}
+
+
+/* -----------------------------------------
+   DARK MODE
+----------------------------------------- */
+
+.dark {
+
+    color-scheme: dark;
+
+    /* Background */
+    --bg-primary: #202725;
+    --bg-secondary: #29312E;
+    --bg-tertiary: #323B37;
+
+    /* Cards */
+    --card-bg: #29312E;
+    --card-hover: #323B37;
+
+    /* Text */
+    --text-primary: #E9EDE8;
+    --text-secondary: #AEB9AF;
+    --text-muted: #849087;
+
+    /* Accent */
+    --accent: #A8BCA7;
+    --accent-hover: #B9CBB8;
+    --accent-light: #36443A;
+    --accent-text: #C0D3BF;
+
+    /* Borders */
+    --border: #3B4640;
+    --border-strong: #4B5750;
+
+    /* Status */
+    --success: #A2C0A2;
+    --success-bg: #344638;
+
+    --warning: #D4B77F;
+    --warning-bg: #493F2E;
+
+    --danger: #D6958B;
+    --danger-bg: #493432;
+
+    /* Badges */
+    --badge-verse-bg: #36483B;
+    --badge-verse-text: #C0D3BF;
+
+    --badge-study-bg: #3E3E53;
+    --badge-study-text: #C5C5E5;
+
+    /* Shadows */
+    --shadow-sm:
+        0 2px 8px rgba(0, 0, 0, 0.12);
+
+    --shadow-md:
+        0 8px 24px rgba(0, 0, 0, 0.18);
+
+    --shadow-lg:
+        0 16px 40px rgba(0, 0, 0, 0.24);
+
+}

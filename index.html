@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#F6F3EC">
+
+    <meta name="description"
+        content="Bible Agenda - Il tuo spazio personale per organizzare e approfondire lo studio della Bibbia.">
+
+    <title>Bible Agenda</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR DESKTOP -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 7v14" />
+                        <path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13" />
+                        <path d="M3 18a2 2 0 0 0 2 2h3a4 4 0 0 1 4 1" />
+                        <path d="M21 18a2 2 0 0 1-2 2h-3a4 4 0 0 0-4 1" />
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <h1>Bible Agenda</h1>
+                    <span>Il tuo spazio di studio</span>
+                </div>
+
+            </div>
+
+            <div class="sidebar-label">IL TUO SPAZIO</div>
+
+            <nav class="sidebar-navigation">
+
+                <button class="nav-item active" data-page="verses">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                    </svg>
+
+                    <span>Versi da rileggere</span>
+
+                    <span class="nav-count" data-count="verses">0</span>
+
+                </button>
+
+                <button class="nav-item" data-page="studies">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                        <path d="M9 7h6" />
+                        <path d="M9 11h6" />
+                    </svg>
+
+                    <span>Temi di studio</span>
+
+                    <span class="nav-count" data-count="studies">0</span>
+
+                </button>
+
+                <button class="nav-item" data-page="history">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+
+                    <span>Storico</span>
+
+                    <span  class="nav-count" data-count="history">0</span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-divider"></div>
+
+                <button class="profile-button">
+
+                    <div class="profile-avatar">C</div>
+
+                    <svg class="profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- AREA PRINCIPALE -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div class="mobile-brand">
+
+                    <div class="brand-icon small">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 7v14" />
+                            <path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13" />
+                            <path d="M3 18a2 2 0 0 0 2 2h3a4 4 0 0 1 4 1" />
+                            <path d="M21 18a2 2 0 0 1-2 2h-3a4 4 0 0 0-4 1" />
+                        </svg>
+                    </div>
+
+                    <span>Bible Agenda</span>
+
+                </div>
+
+                <div class="topbar-spacer"></div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" type="button" aria-label="Cambia tema" data-theme-toggle>
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2" />
+                            <path d="M12 20v2" />
+                            <path d="m4.93 4.93 1.42 1.42" />
+                            <path d="m17.65 17.65 1.42 1.42" />
+                            <path d="M2 12h2" />
+                            <path d="M20 12h2" />
+                            <path d="m6.35 17.65-1.42 1.42" />
+                            <path d="m19.07 4.93-1.42 1.42" />
+                        </svg>
+
+                    </button>
+
+                    <button class="mobile-profile" type="button" aria-label="Profilo utente">
+                        C
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENUTO -->
+            <div class="page-container">
+
+
+                <!-- SEZIONE VERSI -->
+                <section data-page-content="verses" class="page-section active" id="verses-page">
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">IL TUO PERCORSO</span>
+
+                            <h2>Versi da rileggere</h2>
+
+                            <p>
+                                Tieni a portata di mano le parole
+                                che vuoi approfondire.
+                            </p>
+                        </div>
+
+                        <button class="primary-button add-button" type="button" data-action="add-verse">
+
+                            <span class="plus-icon">+</span>
+
+                            <span>Aggiungi versetto</span>
+
+                        </button>
+
+                    </div>
+
+                    <div class="verse-list">
+
+
+                        <!-- VERSETTO 1 -->
+                        <article class="content-card verse-card">
+
+                            <div class="card-main">
+
+                                <div class="card-icon verse-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="card-content">
+
+                                    <div class="card-title-row">
+                                        <h3>Romani 8:28</h3>
+                                        <span class="type-badge verse-badge">
+                                            Versetto
+                                        </span>
+                                    </div>
+
+                                    <p class="card-notes">
+                                        Ricordare che ogni cosa
+                                        concorre al bene di coloro
+                                        che amano Dio.
+                                    </p>
+
+                                    <span class="card-date">
+                                        Aggiunto il 10 dicembre 2026
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card-actions">
+
+                                <button class="text-button" type="button">
+                                    Modifica
+                                </button>
+
+                                <button class="complete-button" type="button">
+                                    Completa
+                                </button>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- VERSETTO 2 -->
+                        <article class="content-card verse-card">
+
+                            <div class="card-main">
+
+                                <div class="card-icon verse-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="card-content">
+
+                                    <div class="card-title-row">
+                                        <h3>1 Corinzi 10:13</h3>
+                                        <span class="type-badge verse-badge">
+                                            Versetto
+                                        </span>
+                                    </div>
+
+                                    <p class="card-notes">
+                                        Approfondire il significato
+                                        della tentazione e della
+                                        fedeltà di Dio.
+                                    </p>
+
+                                    <span class="card-date">
+                                        Aggiunto il 12 dicembre 2026
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card-actions">
+
+                                <button class="text-button" type="button">
+                                    Modifica
+                                </button>
+
+                                <button class="complete-button" type="button">
+                                    Completa
+                                </button>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- VERSETTO 3 -->
+                        <article class="content-card verse-card">
+
+                            <div class="card-main">
+
+                                <div class="card-icon verse-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="card-content">
+
+                                    <div class="card-title-row">
+                                        <h3>Salmo 23:1</h3>
+                                        <span class="type-badge verse-badge">
+                                            Versetto
+                                        </span>
+                                    </div>
+
+                                    <p class="card-notes">
+                                        Riflettere sul significato
+                                        di avere il Signore come
+                                        proprio pastore.
+                                    </p>
+
+                                    <span class="card-date">
+                                        Aggiunto il 14 dicembre 2026
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card-actions">
+
+                                <button class="text-button" type="button">
+                                    Modifica
+                                </button>
+
+                                <button class="complete-button" type="button">
+                                    Completa
+                                </button>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SEZIONE TEMI -->
+                <section data-page-content="studies" class="page-section" id="studies-page" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">APPROFONDIMENTO</span>
+
+                            <h2>Temi di studio</h2>
+
+                            <p>
+                                Organizza gli argomenti
+                                che desideri approfondire.
+                            </p>
+                        </div>
+
+                        <button class="primary-button add-button" type="button" data-action="add-study">
+
+                            <span class="plus-icon">+</span>
+
+                            <span>Nuovo tema</span>
+
+                        </button>
+
+                    </div>
+
+
+
+                    <div class="filters filter-list">
+                        <button class="filter-button active" data-study-filter="all">
+                            Tutti
+                        </button>
+
+                        <button class="filter-button" data-study-filter="todo">
+                            Da iniziare
+                        </button>
+
+                        <button class="filter-button" data-study-filter="in-progress">
+                            In corso
+                        </button>
+                    </div>
+
+
+                    <div class="study-list">
+
+
+                        <!-- TEMA 1 -->
+                        <article class="content-card study-card">
+
+                            <div class="card-main">
+
+                                <div class="card-icon study-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                        <path d="M9 7h6" />
+                                        <path d="M9 11h6" />
+                                    </svg>
+                                </div>
+
+                                <div class="card-content">
+
+                                    <div class="card-title-row">
+
+                                        <h3>La grazia di Dio</h3>
+
+                                        <span class="status-badge in-progress">
+                                            In corso
+                                        </span>
+
+                                    </div>
+
+                                    <p class="card-notes">
+                                        Approfondire il significato
+                                        della grazia nel Nuovo Testamento.
+                                    </p>
+
+                                    <span class="card-date">
+                                        Creato il 5 dicembre 2026
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card-actions">
+
+                                <button class="text-button" type="button">
+                                    Modifica
+                                </button>
+
+                                <button class="complete-button" type="button">
+                                    Completa
+                                </button>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- TEMA 2 -->
+                        <article class="content-card study-card">
+
+                            <div class="card-main">
+
+                                <div class="card-icon study-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="card-content">
+
+                                    <div class="card-title-row">
+
+                                        <h3>Il battesimo</h3>
+
+                                        <span class="status-badge todo">
+                                            Da iniziare
+                                        </span>
+
+                                    </div>
+
+                                    <p class="card-notes">
+                                        Studiare il significato
+                                        biblico del battesimo
+                                        e il suo valore spirituale.
+                                    </p>
+
+                                    <span class="card-date">
+                                        Creato il 13 dicembre 2026
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card-actions">
+
+                                <button class="text-button" type="button">
+                                    Modifica
+                                </button>
+
+                                <button class="complete-button" type="button">
+                                    Completa
+                                </button>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SEZIONE STORICO -->
+                <section data-page-content="history" class="page-section" id="history-page" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">IL TUO CAMMINO</span>
+
+                            <h2>Storico</h2>
+
+                            <p>
+                                Rivedi ciò che hai già
+                                approfondito nel tuo percorso.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="filters filter-list">
+                        <button class="filter-button active" data-history-filter="all">
+                            Tutti
+                        </button>
+
+                        <button class="filter-button" data-history-filter="verse">
+                            Versi
+                        </button>
+
+                        <button class="filter-button" data-history-filter="study">
+                            Temi
+                        </button>
+                    </div>
+
+
+
+                    <div class="history-list">
+
+                        <article class="content-card history-card">
+
+                            <div class="card-main">
+
+                                <div class="card-icon verse-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="card-content">
+
+                                    <div class="card-title-row">
+
+                                        <h3>Giovanni 3:16</h3>
+
+                                        <span class="type-badge verse-badge">
+                                            Versetto
+                                        </span>
+
+                                    </div>
+
+                                    <p class="card-notes">
+                                        Approfondimento sul significato
+                                        dell'amore di Dio.
+                                    </p>
+
+                                    <span class="card-date completed-date">
+                                        Completato il 14 dicembre 2026
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="content-card history-card">
+
+                            <div class="card-main">
+
+                                <div class="card-icon study-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="card-content">
+
+                                    <div class="card-title-row">
+
+                                        <h3>La preghiera</h3>
+
+                                        <span class="type-badge study-badge">
+                                            Tema
+                                        </span>
+
+                                    </div>
+
+                                    <p class="card-notes">
+                                        Studio sul significato
+                                        della preghiera nella Bibbia.
+                                    </p>
+
+                                    <span class="card-date completed-date">
+                                        Completato il 10 dicembre 2026
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+
+        <!-- BOTTOM NAVIGATION MOBILE -->
+        <nav class="bottom-navigation">
+
+            <button class="bottom-nav-item active" data-page="verses" type="button">
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                </svg>
+
+                <span>Versi</span>
+
+            </button>
+
+
+            <button class="bottom-nav-item" data-page="studies" type="button">
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                    <path d="M9 7h6" />
+                    <path d="M9 11h6" />
+                </svg>
+
+                <span>Temi</span>
+
+            </button>
+
+            <button class="bottom-nav-item" data-page="history" type="button">
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M12 7v5l3 2" />
+                </svg>
+
+                <span>Storico</span>
+
+            </button>
+
+        </nav>
+
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
