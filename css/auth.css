@@ -423,3 +423,49 @@ button:focus-visible {
         transition: none !important;
     }
 }
+
+
+/* =========================
+   PRIVACY MESSAGE
+========================= */
+
+:root {
+    --auth-privacy-bg: #edf2eb;
+    --auth-privacy-text: #526e56;
+    --auth-privacy-border: #dce6da;
+}
+
+html.dark {
+    --auth-privacy-bg: #29382e;
+    --auth-privacy-text: #a6bda8;
+    --auth-privacy-border: #394c3e;
+}
+
+.auth-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 20px;
+    padding: 14px;
+
+    background: var(--auth-privacy-bg);
+    color: var(--auth-privacy-text);
+
+    border: 1px solid var(--auth-privacy-border);
+    border-radius: 12px;
+}
+
+.auth-privacy svg {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.auth-privacy p {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    font-weight: 400;
+}

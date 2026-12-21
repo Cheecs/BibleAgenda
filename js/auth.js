@@ -38,6 +38,8 @@ const passwordToggle = document.querySelector("#password-toggle");
 
 const errorBox = document.querySelector("#auth-error");
 
+const privacyMessage = document.querySelector("#auth-privacy");
+
 
 // =============================
 // STATO
@@ -125,6 +127,7 @@ function setMode(newMode) {
     mode = newMode;
 
     const isRegister = mode === "register";
+    privacyMessage.hidden = !isRegister;
 
     clearError();
 
