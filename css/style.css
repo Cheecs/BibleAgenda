@@ -1367,3 +1367,269 @@ option {
     line-height: 1.5;
 }
 
+
+/* =========================
+   LOGOUT BUTTON - VARIABLES
+========================= */
+
+:root {
+    --logout-bg: transparent;
+    --logout-text: #687268;
+    --logout-border: #deded5;
+
+    --logout-hover-bg: #fcebea;
+    --logout-hover-text: #b94a48;
+    --logout-hover-border: #e8c1bf;
+}
+
+html.dark {
+    --logout-bg: transparent;
+    --logout-text: #a4afa6;
+    --logout-border: #465149;
+
+    --logout-hover-bg: #382727;
+    --logout-hover-text: #e89a9a;
+    --logout-hover-border: #694141;
+}
+
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 11px 16px;
+
+    background: var(--logout-bg);
+    color: var(--logout-text);
+
+    border: 1px solid var(--logout-border);
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.logout-button svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+
+/* HOVER */
+
+.logout-button:hover {
+    background: var(--logout-hover-bg);
+    color: var(--logout-hover-text);
+    border-color: var(--logout-hover-border);
+}
+
+
+/* ACTIVE */
+
+.logout-button:active {
+    transform: scale(0.97);
+}
+
+
+/* FOCUS */
+
+.logout-button:focus-visible {
+    outline: 2px solid var(--logout-hover-text);
+    outline-offset: 3px;
+}
+
+
+/* DISABLED */
+
+.logout-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 760px) {
+
+    .logout-button {
+        width: 44px;
+        height: 44px;
+
+        padding: 0;
+        gap: 0;
+
+        border-radius: 12px;
+        flex-shrink: 0;
+    }
+
+    .logout-button span {
+        display: none;
+    }
+
+    .logout-button svg {
+        width: 21px;
+        height: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logout-button {
+        transition: none;
+    }
+}
+
+
+/* =========================
+   USER PROFILE - VARIABLES
+========================= */
+
+:root {
+    --profile-avatar-bg: #e0e9df;
+    --profile-avatar-text: #526e56;
+    --profile-name: #242824;
+    --profile-description: #788078;
+    --profile-border: #deded5;
+}
+
+html.dark {
+    --profile-avatar-bg: #394c3e;
+    --profile-avatar-text: #b4cbb6;
+    --profile-name: #edf1ec;
+    --profile-description: #a4afa6;
+    --profile-border: #465149;
+}
+
+
+/* =========================
+   USER PROFILE
+========================= */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 0;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid var(--profile-border);
+}
+
+
+/* =========================
+   AVATAR
+========================= */
+
+.user-profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background: var(--profile-avatar-bg);
+    color: var(--profile-avatar-text);
+
+    border-radius: 50%;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    user-select: none;
+}
+
+
+/* =========================
+   USER INFORMATION
+========================= */
+
+.user-profile-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 3px;
+    min-width: 0;
+}
+
+.user-profile-name {
+    color: var(--profile-name);
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-profile-description {
+    color: var(--profile-description);
+
+    font-size: 0.75rem;
+    font-weight: 400;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 760px) {
+
+    .user-profile {
+        width: auto;
+        padding: 0;
+        margin: 0;
+
+        border: none;
+        gap: 8px;
+    }
+
+    .user-profile-avatar {
+        width: 38px;
+        height: 38px;
+
+        font-size: 0.95rem;
+    }
+
+    .user-profile-info {
+        display: none;
+    }
+}
+
+
