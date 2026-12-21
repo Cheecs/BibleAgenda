@@ -320,6 +320,7 @@ form.addEventListener("submit", async event => {
 });
 
 
+
 // =============================
 // INIZIALIZZAZIONE
 // =============================
@@ -328,14 +329,17 @@ initTheme();
 
 onAuthStateChanged(auth, user => {
 
-    if (!user) {
+    if (isLoading) return;
 
-        document.body.hidden = true;
+    if (user) {
 
-        stopDatabaseSync();
+        window.location.replace("./index.html");
 
-        window.location.replace("./login.html");
+    } else {
 
-        return;
+        authReady = true;
+
+        submitButton.disabled = false;
     }
 });
+

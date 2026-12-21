@@ -1,12 +1,12 @@
 
 import { initNavigation } from "./components/navigation.js";
 import { initTheme } from "./components/theme.js";
+import { auth } from "./firebase.js";
+
 import {
     initContent,
     stopDatabaseSync
 } from "./content.js";
-
-import { auth } from "./firebase.js";
 
 import {
     onAuthStateChanged,
@@ -72,6 +72,7 @@ function initLogout() {
 }
 
 
+
 // =============================
 // INIZIALIZZAZIONE
 // =============================
@@ -85,6 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!user) {
 
             document.body.hidden = true;
+
+            stopDatabaseSync();
 
             window.location.replace("./login.html");
 
@@ -106,3 +109,4 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log("Bible Agenda inizializzato!");
     });
 });
+
