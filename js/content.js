@@ -1,5 +1,10 @@
 
-const STORAGE_KEY = "bible-agenda-content";
+import {
+    subscribeToCollection,
+    saveItem,
+    removeItem,
+    moveToHistory
+} from "./database.js";
 
 let data = {
     verses: [],
@@ -26,24 +31,6 @@ function formatDate(timestamp) {
         month: "long",
         year: "numeric"
     }).format(new Date(timestamp));
-}
-
-function saveData() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
-function loadData() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-        if (saved && Array.isArray(saved.verses)
-            && Array.isArray(saved.studies)
-            && Array.isArray(saved.history)) {
-            data = saved;
-        }
-    } catch (error) {
-        console.error("Errore nel caricamento dei dati:", error);
-    }
 }
 
 function createElement(tag, className, text) {
@@ -145,6 +132,27 @@ function addField(container, labelText, name, value = "", multiline = false) {
     return input;
 }
 
+
+function handleDatabaseError(error) {
+
+    console.error("Firestore error:", error);
+
+    if (error.code === "permission-denied") {
+
+        alert(
+            "Non hai i permessi necessari per questa operazione."
+        );
+
+        return;
+    }
+
+    alert(
+        "Si è verificato un errore durante "
+        + "la sincronizzazione dei dati."
+    );
+}
+
+
 function openEditor(type, item = null) {
     const isVerse = type === "verse";
     const title = document.querySelector("#modal-title");
@@ -198,50 +206,81 @@ function openEditor(type, item = null) {
             item?.notes || "", true);
     }
 
+
     form.onsubmit = event => {
+
         event.preventDefault();
 
         const formData = new FormData(form);
-
         const now = Date.now();
 
+        let newItem;
+        let collectionName;
+
         if (isVerse) {
-            const verse = {
+
+            const reference = formData.get("reference").trim();
+
+            if (!reference) {
+                alert("Inserisci un riferimento biblico.");
+                return;
+            }
+
+            collectionName = "verses";
+
+            newItem = {
+
                 id: item?.id || generateId(),
-                reference: formData.get("reference").trim(),
+
+                reference: reference,
+
                 notes: formData.get("notes").trim(),
-                createdAt: item?.createdAt || now
+
+                createdAt: item?.createdAt || now,
+
+                updatedAt: now
             };
 
-            if (item) {
-                data.verses = data.verses.map(existing =>
-                    existing.id === item.id ? verse : existing
-                );
-            } else {
-                data.verses.unshift(verse);
-            }
         } else {
-            const study = {
-                id: item?.id || generateId(),
-                title: formData.get("title").trim(),
-                status: formData.get("status"),
-                notes: formData.get("notes").trim(),
-                createdAt: item?.createdAt || now
-            };
 
-            if (item) {
-                data.studies = data.studies.map(existing =>
-                    existing.id === item.id ? study : existing
-                );
-            } else {
-                data.studies.unshift(study);
+            const studyTitle = formData.get("title").trim();
+
+            if (!studyTitle) {
+                alert("Inserisci il titolo del tema.");
+                return;
             }
+
+            collectionName = "studies";
+
+            newItem = {
+
+                id: item?.id || generateId(),
+
+                title: studyTitle,
+
+                status: formData.get("status"),
+
+                notes: formData.get("notes").trim(),
+
+                createdAt: item?.createdAt || now,
+
+                updatedAt: now
+            };
         }
 
-        saveData();
-        renderAll();
-        modal.close();
+        try {
+
+            saveItem(collectionName, newItem)
+                .catch(handleDatabaseError);
+
+            modal.close();
+
+        } catch (error) {
+
+            handleDatabaseError(error);
+        }
     };
+
 
     modal.showModal();
 }
@@ -443,50 +482,77 @@ function renderAll() {
 // COMPLETAMENTO ED ELIMINAZIONE
 // -----------------------------
 
+
 function completeItem(type, id) {
-    const collection = type === "verse"
-        ? data.verses
-        : data.studies;
 
-    const index = collection.findIndex(item => item.id === id);
+    const collectionName = type === "verse"
+        ? "verses"
+        : "studies";
 
-    if (index === -1) return;
+    const item = data[collectionName].find(
+        element => element.id === id
+    );
 
-    const [item] = collection.splice(index, 1);
+    if (!item) return;
 
-    data.history.push({
-        ...item,
-        type,
-        completedAt: Date.now()
-    });
+    try {
 
-    saveData();
-    renderAll();
+        moveToHistory(collectionName, item)
+            .catch(handleDatabaseError);
+
+    } catch (error) {
+
+        handleDatabaseError(error);
+    }
 }
+
+
 
 function deleteItem(type, id) {
-    if (!confirm("Vuoi eliminare definitivamente questo elemento?")) {
+
+    if (!confirm(
+        "Vuoi eliminare definitivamente questo elemento?"
+    )) {
         return;
     }
 
-    const key = type === "verse" ? "verses" : "studies";
+    const collectionName = type === "verse"
+        ? "verses"
+        : "studies";
 
-    data[key] = data[key].filter(item => item.id !== id);
+    try {
 
-    saveData();
-    renderAll();
+        removeItem(collectionName, id)
+            .catch(handleDatabaseError);
+
+    } catch (error) {
+
+        handleDatabaseError(error);
+    }
 }
+
+
 
 function deleteHistory(id) {
-    if (!confirm("Vuoi eliminare definitivamente questo elemento dallo storico?")) {
+
+    if (!confirm(
+        "Vuoi eliminare definitivamente "
+        + "questo elemento dallo storico?"
+    )) {
         return;
     }
 
-    data.history = data.history.filter(item => item.id !== id);
+    try {
 
-    saveData();
-    renderAll();
+        removeItem("history", id)
+            .catch(handleDatabaseError);
+
+    } catch (error) {
+
+        handleDatabaseError(error);
+    }
 }
+
 
 // -----------------------------
 // EVENTI
@@ -522,9 +588,72 @@ function initFilters() {
 }
 
 
+let subscriptions = [];
+
+function initDatabaseSync() {
+
+    stopDatabaseSync();
+
+    subscriptions = [
+
+        subscribeToCollection("verses", items => {
+
+            data.verses = items.sort(
+                (a, b) => b.createdAt - a.createdAt
+            );
+
+            renderAll();
+
+        }, handleDatabaseError),
+
+
+        subscribeToCollection("studies", items => {
+
+            data.studies = items.sort(
+                (a, b) => b.createdAt - a.createdAt
+            );
+
+            renderAll();
+
+        }, handleDatabaseError),
+
+
+        subscribeToCollection("history", items => {
+
+            data.history = items.sort(
+                (a, b) => b.completedAt - a.completedAt
+            );
+
+            renderAll();
+
+        }, handleDatabaseError)
+    ];
+}
+
+
+export function stopDatabaseSync() {
+
+    subscriptions.forEach(unsubscribe => {
+
+        unsubscribe();
+    });
+
+    subscriptions = [];
+
+    data = {
+        verses: [],
+        studies: [],
+        history: []
+    };
+
+    renderAll();
+}
+
+
+
 export function initContent() {
-    loadData();
     initFilters();
+    initDatabaseSync();
 
     document.addEventListener("click", event => {
         const addButton = event.target.closest("[data-action]");

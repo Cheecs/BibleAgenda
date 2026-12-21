@@ -328,19 +328,14 @@ initTheme();
 
 onAuthStateChanged(auth, user => {
 
-    // Durante la registrazione attendiamo
-    // il completamento dell'aggiornamento del profilo.
+    if (!user) {
 
-    if (isLoading) return;
+        document.body.hidden = true;
 
-    if (user) {
+        stopDatabaseSync();
 
-        window.location.replace("./index.html");
+        window.location.replace("./login.html");
 
-    } else {
-
-        authReady = true;
-
-        submitButton.disabled = false;
+        return;
     }
 });

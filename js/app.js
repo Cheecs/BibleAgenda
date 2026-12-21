@@ -1,7 +1,10 @@
 
 import { initNavigation } from "./components/navigation.js";
 import { initTheme } from "./components/theme.js";
-import { initContent } from "./content.js";
+import {
+    initContent,
+    stopDatabaseSync
+} from "./content.js";
 
 import { auth } from "./firebase.js";
 
