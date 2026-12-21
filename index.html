@@ -146,26 +146,24 @@
                 </div>
 
 
-                <button type="button" data-logout>
 
-                    <button type="button" class="logout-button" data-logout aria-label="Esci dall'account"
-                        title="Esci dall'account">
+                <button type="button" class="logout-button" data-logout aria-label="Esci dall'account"
+                    title="Esci dall'account">
 
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 
-                            <path d="M10 17l5-5-5-5" />
-                            <path d="M15 12H3" />
-                            <path d="M15 3h4a2 2 0 0 1 2 2v14
+                        <path d="M10 17l5-5-5-5" />
+                        <path d="M15 12H3" />
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14
                  a2 2 0 0 1-2 2h-4" />
 
-                        </svg>
+                    </svg>
 
-                        <span>Esci dall'account</span>
-
-                    </button>
+                    <span>Esci dall'account</span>
 
                 </button>
+
 
             </div>
 
@@ -215,8 +213,8 @@
 
                     </button>
 
-                    <button class="mobile-profile" type="button" aria-label="Profilo utente">
-                        C
+                    <button class="mobile-profile" type="button" aria-label="Profilo utente" data-user-avatar>
+                        U
                     </button>
 
                 </div>
@@ -699,49 +697,86 @@
 
 
         <!-- BOTTOM NAVIGATION MOBILE -->
-        <nav class="bottom-navigation">
 
-            <button class="bottom-nav-item active" data-page="verses" type="button">
 
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
-                </svg>
+        <!-- BOTTOM NAVIGATION MOBILE -->
 
-                <span>Versi</span>
+        <nav class="bottom-nav" aria-label="Navigazione mobile">
+
+            <!-- VERSI -->
+
+            <button type="button" class="bottom-nav-item active" data-page="verses">
+
+                <span class="bottom-nav-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+
+                    </svg>
+
+                    <span class="bottom-nav-count" data-count="verses">0</span>
+
+                </span>
+
+                <span class="bottom-nav-label">Versi</span>
 
             </button>
 
 
-            <button class="bottom-nav-item" data-page="studies" type="button">
+            <!-- TEMI -->
 
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
-                    <path d="M9 7h6" />
-                    <path d="M9 11h6" />
-                </svg>
+            <button type="button" class="bottom-nav-item" data-page="studies">
 
-                <span>Temi</span>
+                <span class="bottom-nav-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                        <path d="M9 7h6" />
+                        <path d="M9 11h6" />
+
+                    </svg>
+
+                    <span class="bottom-nav-count" data-count="studies">0</span>
+
+                </span>
+
+                <span class="bottom-nav-label">Temi</span>
 
             </button>
 
-            <button class="bottom-nav-item" data-page="history" type="button">
 
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                    <path d="M3 3v5h5" />
-                    <path d="M12 7v5l3 2" />
-                </svg>
+            <!-- STORICO -->
 
-                <span>Storico</span>
+            <button type="button" class="bottom-nav-item" data-page="history">
+
+                <span class="bottom-nav-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M12 7v5l3 2" />
+
+                    </svg>
+
+                    <span class="bottom-nav-count" data-count="history">0</span>
+
+                </span>
+
+                <span class="bottom-nav-label">Storico</span>
 
             </button>
 
         </nav>
+
+
 
     </div>
 
